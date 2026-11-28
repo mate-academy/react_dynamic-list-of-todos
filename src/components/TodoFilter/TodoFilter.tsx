@@ -1,21 +1,18 @@
 import { useState } from 'react';
 
 type Props = {
-  handleSelected: (event: React.ChangeEvent<HTMLSelectElement>) => void;
-  handleFilter: (query: string) => void;
+  onSelectedChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+  onFilter: (query: string) => void;
 };
 
-export const TodoFilter: React.FC<Props> = ({
-  handleSelected,
-  handleFilter,
-}) => {
+export const TodoFilter: React.FC<Props> = ({ onSelectedChange, onFilter }) => {
   const [searchQuery, setSearchQuery] = useState('');
 
   return (
     <form className="field has-addons">
       <p className="control">
         <span className="select">
-          <select data-cy="statusSelect" onChange={handleSelected}>
+          <select data-cy="statusSelect" onChange={onSelectedChange}>
             <option value="all">All</option>
             <option value="active">Active</option>
             <option value="completed">Completed</option>
@@ -32,7 +29,7 @@ export const TodoFilter: React.FC<Props> = ({
           value={searchQuery}
           onChange={e => {
             setSearchQuery(e.target.value);
-            handleFilter(e.target.value);
+            onFilter(e.target.value);
           }}
         />
         <span className="icon is-left">
@@ -48,7 +45,7 @@ export const TodoFilter: React.FC<Props> = ({
               className="delete"
               onClick={() => {
                 setSearchQuery('');
-                handleFilter('');
+                onFilter('');
               }}
             />
           )}

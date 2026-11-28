@@ -63,8 +63,8 @@ export const App: React.FC = () => {
 
             <div className="block">
               <TodoFilter
-                handleSelected={handleSelectedChange}
-                handleFilter={handleSearchQueryChange}
+                onSelectedChange={handleSelectedChange}
+                onFilter={handleSearchQueryChange}
               />
             </div>
 
@@ -82,7 +82,7 @@ export const App: React.FC = () => {
               <TodoList
                 todos={visibleTodos}
                 selectedTodo={selectedTodo}
-                handleSelectedTodo={handleSelectTodo}
+                onSelectedTodo={handleSelectTodo}
               />
             </div>
           </div>
