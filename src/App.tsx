@@ -27,6 +27,7 @@ export const App: React.FC = () => {
   const [statusForFilter, setStatusForFilter] = useState('all');
 
   useEffect(() => {
+    setIsLoadingTodo(true);
     getTodos()
       .then(text => {
         setTodos([...text]);
@@ -40,6 +41,7 @@ export const App: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    setIsLoadingUser(true);
     if (userIdOfClickedTodo >= 0) {
       getUser(userIdOfClickedTodo)
         .then(currUser => {
@@ -138,7 +140,7 @@ export const App: React.FC = () => {
 
       {clickedButtonEye && (
         <TodoModal
-          todos={filteredTodos}
+          todos={todos}
           user={user}
           idOfClickedTodo={idOfClickedTodo}
           isLoading={isLoadingUser}

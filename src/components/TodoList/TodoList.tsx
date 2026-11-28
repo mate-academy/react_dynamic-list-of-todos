@@ -1,8 +1,9 @@
 import React from 'react';
 import { Todo } from '../../types/Todo';
+import cn from 'classnames';
 
 type Props = {
-  todos: Todo[] | undefined;
+  todos?: Todo[] | undefined;
   handleButtonEye: (id: number, userId: number) => void;
   idOfClickedTodo: number;
   clickedButtonEye: true | false;
@@ -29,7 +30,7 @@ export const TodoList: React.FC<Props> = ({
     </thead>
 
     <tbody>
-      {todos.map(todo => (
+      {todos?.map(todo => (
         <tr key={todo.id} data-cy="todo">
           <td className="is-vcentered">{todo.id}</td>
 
@@ -45,9 +46,10 @@ export const TodoList: React.FC<Props> = ({
 
           <td className="is-vcentered is-expanded">
             <p
-              className={
-                todo.completed ? 'has-text-success' : 'has-text-danger'
-              }
+              className={cn({
+                'has-text-success': todo.completed,
+                'has-text-danger': !todo.completed,
+              })}
             >
               {todo.title}
             </p>
@@ -64,11 +66,13 @@ export const TodoList: React.FC<Props> = ({
             >
               <span className="icon">
                 <i
-                  className={
-                    todo.id === idOfClickedTodo && clickedButtonEye
-                      ? 'far fa-eye-slash'
-                      : 'far fa-eye'
-                  }
+                  className={cn({
+                    'far fa-eye-slash':
+                      todo.id === idOfClickedTodo && clickedButtonEye,
+                    'far fa-eye': !(
+                      todo.id === idOfClickedTodo && clickedButtonEye
+                    ),
+                  })}
                 />
               </span>
             </button>
