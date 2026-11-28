@@ -90,10 +90,7 @@ export const App: React.FC = () => {
       </div>
 
       {selectedTodo !== null && (
-        <TodoModal
-          selectedTodo={selectedTodo}
-          closeSelectedTodo={handleSelectTodo}
-        />
+        <TodoModal selectedTodo={selectedTodo} onClose={handleSelectTodo} />
       )}
     </>
   );

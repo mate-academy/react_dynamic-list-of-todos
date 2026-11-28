@@ -7,18 +7,17 @@ import { User } from '../../types/User';
 
 type Props = {
   selectedTodo: Todo;
-  closeSelectedTodo: (todo: Todo | null) => void;
+  onClose: (todo: Todo | null) => void;
 };
 
-export const TodoModal: React.FC<Props> = ({
-  selectedTodo,
-  closeSelectedTodo,
-}) => {
+export const TodoModal: React.FC<Props> = ({ selectedTodo, onClose }) => {
   const [loading, setLoading] = useState(true);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
+    setLoading(true);
+
     getUser(selectedTodo.userId)
       .then(user => {
         setCurrentUser(user);
@@ -27,7 +26,7 @@ export const TodoModal: React.FC<Props> = ({
       .finally(() => {
         setLoading(false);
       });
-  }, []);
+  }, [selectedTodo.userId]);
 
   return (
     <div className="modal is-active" data-cy="modal">
@@ -50,7 +49,7 @@ export const TodoModal: React.FC<Props> = ({
               type="button"
               className="delete"
               data-cy="modal-close"
-              onClick={() => closeSelectedTodo(null)}
+              onClick={() => onClose(null)}
             />
           </header>
 
