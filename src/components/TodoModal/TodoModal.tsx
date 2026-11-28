@@ -3,7 +3,7 @@ import { Todo } from '../../types/Todo';
 import { User } from '../../types/User';
 
 type Props = {
-  todos: Todo[];
+  todos: Todo[] | undefined;
   user: User | null;
   idOfClickedTodo: number;
   isLoading: true | false;
