@@ -41,7 +41,6 @@ export const App: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    setIsLoadingUser(true);
     if (userIdOfClickedTodo >= 0) {
       getUser(userIdOfClickedTodo)
         .then(currUser => {
@@ -66,7 +65,8 @@ export const App: React.FC = () => {
     };
   }, [currDebounceText, todos, textSearchFilter]);
 
-  const handleButtonEye = (id: number, userId: number) => {
+  const onButtonEye = (id: number, userId: number) => {
+    setIsLoadingUser(true);
     setClickedButtonEye(true);
     setIdOfClickedTodo(id);
     setUserIdOfClickedTodo(userId);
@@ -78,16 +78,16 @@ export const App: React.FC = () => {
     setUserIdOfClickedTodo(-1);
   };
 
-  const handleChangeTextInSearch = (value: string) => {
+  const onChangeTextInSearch = (value: string) => {
     setcurrDebounceText(value);
   };
 
-  const handleClearSearch = () => {
+  const onClearSearch = () => {
     setcurrDebounceText('');
     setTextSearchFilter('');
   };
 
-  const handleSelectFilter = (e: React.ChangeEvent<HTMLSelectElement>) => {
+  const onSelectFilter = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setStatusForFilter(e.target.value);
   };
 
@@ -104,6 +104,7 @@ export const App: React.FC = () => {
       case 'completed':
         return filteredByText.filter(todo => todo.completed);
       default:
+        return filteredByText;
     }
   }, [todos, statusForFilter, textSearchFilter]);
 
@@ -115,10 +116,10 @@ export const App: React.FC = () => {
             <h1 className="title">Todos:</h1>
             <div className="block">
               <TodoFilter
-                handleChangeTextInSearch={handleChangeTextInSearch}
+                onChangeTextInSearch={onChangeTextInSearch}
                 currDebounceText={currDebounceText}
-                handleClearSearch={handleClearSearch}
-                handleSelectFilter={handleSelectFilter}
+                onClearSearch={onClearSearch}
+                onSelectFilter={onSelectFilter}
               />
             </div>
 
@@ -128,7 +129,7 @@ export const App: React.FC = () => {
               ) : (
                 <TodoList
                   todos={filteredTodos}
-                  handleButtonEye={handleButtonEye}
+                  onButtonEye={onButtonEye}
                   idOfClickedTodo={idOfClickedTodo}
                   clickedButtonEye={clickedButtonEye}
                 />

@@ -4,7 +4,7 @@ import cn from 'classnames';
 
 type Props = {
   todos?: Todo[] | undefined;
-  handleButtonEye: (id: number, userId: number) => void;
+  onButtonEye: (id: number, userId: number) => void;
   idOfClickedTodo: number;
   clickedButtonEye: true | false;
 };
@@ -12,7 +12,7 @@ type Props = {
 export const TodoList: React.FC<Props> = ({
   todos,
   idOfClickedTodo,
-  handleButtonEye,
+  onButtonEye,
   clickedButtonEye,
 }) => (
   <table className="table is-narrow is-fullwidth">
@@ -61,7 +61,7 @@ export const TodoList: React.FC<Props> = ({
               className="button"
               type="button"
               onClick={() => {
-                handleButtonEye(todo.id, todo.userId);
+                onButtonEye(todo.id, todo.userId);
               }}
             >
               <span className="icon">
