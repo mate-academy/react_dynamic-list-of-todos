@@ -89,7 +89,7 @@ export const TodoModal: React.FC<Props> = ({ todo, onClose }) => {
 
                 {' by '}
 
-                <a href={`mailto:${user.email}}`}>{user.name}</a>
+                <a href={`mailto:${user.email}`}>{user.name}</a>
               </p>
             )}
 

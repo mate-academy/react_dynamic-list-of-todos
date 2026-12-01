@@ -1,5 +1,6 @@
 /* eslint-disable prettier/prettier */
 import React from 'react';
+import classNames from 'classnames';
 import { Todo } from '../../types/Todo';
 
 type Props = {
@@ -11,7 +12,7 @@ type Props = {
 export const TodoList: React.FC<Props> = ({
   todos,
   selectedTodoId,
-  onSelect
+  onSelect,
 }) => (
   <table className="table is-narrow is-fullwidth">
     <thead>
@@ -35,22 +36,26 @@ export const TodoList: React.FC<Props> = ({
           <tr
             data-cy="todo"
             key={todo.id}
-            className={isSelected ? 'has-background-info-light' : ''}
+            className={classNames({
+              'has-background-info-light': isSelected,
+            })}
           >
             <td className="is-vcentered">{todo.id}</td>
             <td className="is-vcentered">
               {todo.completed && (
-                <span className="icon" data-cy='iconCompleted'>
+                <span className="icon" data-cy="iconCompleted">
                   <i className="fas fa-check" />
                 </span>
               )}
             </td>
             <td className="is-vcentered is-expanded">
               <p
-                className={
-                  todo.completed ? "has-text-success" : "has-text-danger"
-                }>
-                {todo.title};
+                className={classNames({
+                  'has-text-success': todo.completed,
+                  'has-text-danger': !todo.completed,
+                })}
+              >
+                {todo.title}
               </p>
             </td>
             <td className="has-text-right is-vcentered">
@@ -62,7 +67,10 @@ export const TodoList: React.FC<Props> = ({
               >
                 <span className="icon">
                   <i
-                    className={isSelected ? 'far fa-eye-slash' : 'far fa-eye'}
+                    className={classNames('far', {
+                      'fa-eye': !isSelected,
+                      'fa-eye-slash': isSelected,
+                    })}
                   />
                 </span>
               </button>
