@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import classNames from 'classnames';
 import { Loader } from '../Loader';
 import { Todo } from '../../types/Todo';
 import { User } from '../../types/User';
@@ -60,7 +61,10 @@ export const TodoModal: React.FC<Props> = ({ currentTodo, setCurrentTodo }) => {
             <p className="block" data-cy="modal-user">
               {/* <strong className="has-text-success">Done</strong> */}
               <strong
-                className={`has-text-${currentTodo.completed ? 'success' : 'danger'}`}
+                className={classNames({
+                  'has-text-success': currentTodo.completed,
+                  'has-text-danger': !currentTodo.completed,
+                })}
               >
                 {currentTodo.completed ? 'Done' : 'Planned'}
               </strong>
