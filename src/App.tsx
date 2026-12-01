@@ -50,7 +50,7 @@ export const App: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
   const [isUserLoading, setIsUserLoading] = useState<boolean>(false);
 
-  const onSelectedTodo = (todo: Todo | null) => {
+  const handleSelectedTodo = (todo: Todo | null) => {
     setSelectedTodo(todo);
     if (!todo) {
       setUser(null);
@@ -88,7 +88,7 @@ export const App: React.FC = () => {
               ) : (
                 <TodoList
                   todos={filteredTodos}
-                  onTodoClick={onSelectedTodo}
+                  onTodoClick={handleSelectedTodo}
                   selectedTodo={selectedTodo}
                 />
               )}
