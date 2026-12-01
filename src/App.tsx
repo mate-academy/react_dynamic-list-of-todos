@@ -25,11 +25,11 @@ export const App: React.FC = () => {
   const [selectedStatus, setSelectedStatus] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState<string>('');
 
-  const onStatusChange = (status: string) => {
+  const handleStatusChange = (status: string) => {
     setSelectedStatus(status);
   };
 
-  const onSearchChange = (value: string) => {
+  const handleSearchChange = (value: string) => {
     setSearchTerm(value);
   };
 
@@ -77,8 +77,8 @@ export const App: React.FC = () => {
               <TodoFilter
                 selectedStatus={selectedStatus}
                 searchTerm={searchTerm}
-                onStatusChange={onStatusChange}
-                onSearchChange={onSearchChange}
+                onStatusChange={handleStatusChange}
+                onSearchChange={handleSearchChange}
               />
             </div>
 
