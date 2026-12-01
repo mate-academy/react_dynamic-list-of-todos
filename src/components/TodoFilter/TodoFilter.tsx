@@ -1,6 +1,5 @@
 import React from 'react';
-
-type Status = 'all' | 'active' | 'completed';
+import { Status } from '../../types/Todo';
 
 type Props = {
   status: Status;
@@ -54,7 +53,6 @@ export const TodoFilter: React.FC<Props> = ({
           />
         </span>
       )}
-      
     </p>
   </form>
 );

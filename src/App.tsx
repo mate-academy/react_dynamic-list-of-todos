@@ -8,9 +8,7 @@ import { TodoFilter } from './components/TodoFilter';
 import { TodoModal } from './components/TodoModal';
 import { Loader } from './components/Loader';
 import { getTodos } from './api';
-import { Todo } from './types/Todo';
-
-type Status = 'all' | 'active' | 'completed';
+import { Status, Todo } from './types/Todo';
 
 export const App: React.FC = () => {
   const [loading, setLoading] = useState(true);
@@ -29,9 +27,20 @@ export const App: React.FC = () => {
       });
   }, []);
 
-  const visibleTodos = todos.filter(todo =>
-    todo.title.toLowerCase().includes(query.toLowerCase()),
-  );
+  const visibleTodos = todos.filter(todo => {
+    const matchesQuery = todo.title.toLowerCase().includes(query.toLowerCase());
+
+    switch (status) {
+      case 'active':
+        return matchesQuery && !todo.completed;
+
+      case 'completed':
+        return matchesQuery && todo.completed;
+
+      default:
+        return matchesQuery;
+    }
+  });
 
   return (
     <>
@@ -54,7 +63,7 @@ export const App: React.FC = () => {
                 <Loader />
               ) : (
                 <TodoList
-                  todos={visibleTodos.length > 0 ? visibleTodos : todos}
+                  todos={visibleTodos}
                   currentTodo={currentTodo}
                   setCurrentTodo={setCurrentTodo}
                 />

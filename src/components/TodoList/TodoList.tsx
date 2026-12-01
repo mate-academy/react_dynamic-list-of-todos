@@ -27,10 +27,10 @@ export const TodoList: React.FC<Props> = ({
     </thead>
 
     <tbody>
-      {[...todos].map(todo => (
+      {todos.map(todo => (
         <tr
           data-cy="todo"
-          className={`${todo.id == currentTodo?.id ? 'has-background-info-light' : ''}`}
+          className={`${todo.id === currentTodo?.id ? 'has-background-info-light' : ''}`}
           key={todo.id}
         >
           <td className="is-vcentered">{todo.id}</td>
@@ -56,7 +56,7 @@ export const TodoList: React.FC<Props> = ({
               className="button"
               type="button"
               onClick={() => {
-                if (todo.id == currentTodo?.id) {
+                if (todo.id === currentTodo?.id) {
                   setCurrentTodo(null);
                 } else {
                   setCurrentTodo(todo);

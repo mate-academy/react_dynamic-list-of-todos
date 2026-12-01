@@ -11,27 +11,22 @@ type Props = {
 
 export const TodoModal: React.FC<Props> = ({ currentTodo, setCurrentTodo }) => {
   const [user, setUser] = useState<User>();
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!currentTodo) {
       return;
     }
 
-    setLoading(true);
-
-    getUser(currentTodo.userId)
-      .then(res => {
-        setUser(res);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+    getUser(currentTodo.userId).then(res => {
+      setUser(res);
+    });
   }, [currentTodo]);
 
   if (!currentTodo) {
     return null;
   }
+
+  const loading = !user || user.id !== currentTodo.userId;
 
   return (
     <div className="modal is-active" data-cy="modal">
