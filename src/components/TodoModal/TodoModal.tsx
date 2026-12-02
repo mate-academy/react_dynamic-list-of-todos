@@ -3,6 +3,7 @@ import { Loader } from '../Loader';
 import { Todo } from '../../types/Todo';
 import { User } from '../../types/User';
 import { getUser } from '../../api';
+import cn from 'classnames';
 
 type Props = {
   todo: Todo;
@@ -15,11 +16,10 @@ export const TodoModal: React.FC<Props> = ({ todo, onClose }) => {
 
   React.useEffect(() => {
     setLoading(true);
-    getUser(todo.userId)
-      .then(userFromServer => {
-        setUser(userFromServer);
-        setLoading(false);
-      });
+    getUser(todo.userId).then(userFromServer => {
+      setUser(userFromServer);
+      setLoading(false);
+    });
   }, [todo.userId]);
 
   return (
@@ -39,7 +39,12 @@ export const TodoModal: React.FC<Props> = ({ todo, onClose }) => {
             </div>
 
             {/* eslint-disable-next-line jsx-a11y/control-has-associated-label */}
-            <button type="button" className="delete" data-cy="modal-close" onClick={onClose}/>
+            <button
+              type="button"
+              className="delete"
+              data-cy="modal-close"
+              onClick={onClose}
+            />
           </header>
 
           <div className="modal-card-body">
@@ -49,7 +54,12 @@ export const TodoModal: React.FC<Props> = ({ todo, onClose }) => {
 
             <p className="block" data-cy="modal-user">
               {/* <strong className="has-text-success">Done</strong> */}
-              <strong className={`${todo.completed ? 'has-text-success' : 'has-text-danger'}`}>{`${todo.completed ? 'Done' : 'Planned'}`}</strong>
+              <strong
+                className={cn({
+                  'has-text-success': todo.completed,
+                  'has-text-danger': !todo.completed,
+                })}
+              >{`${todo.completed ? 'Done' : 'Planned'}`}</strong>
 
               {' by '}
 

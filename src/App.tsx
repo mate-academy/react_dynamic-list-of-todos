@@ -27,11 +27,10 @@ export const App: React.FC = () => {
 
   React.useEffect(() => {
     setLoading(true);
-    getTodos()
-      .then(todosFromServer => {
-        setTodos(todosFromServer);
-        setLoading(false);
-      });
+    getTodos().then(todosFromServer => {
+      setTodos(todosFromServer);
+      setLoading(false);
+    });
   }, []);
 
   const handleClose = () => {
@@ -40,7 +39,9 @@ export const App: React.FC = () => {
 
   const visibleTodos = useMemo(() => {
     return todos.filter(todo => {
-      const matchesSearch = todo.title.toLowerCase().includes(search.toLowerCase());
+      const matchesSearch = todo.title
+        .toLowerCase()
+        .includes(search.toLowerCase());
       const matchesStatus =
         status === 'all' ||
         (status === 'active' && !todo.completed) ||
@@ -58,14 +59,23 @@ export const App: React.FC = () => {
             <h1 className="title">Todos:</h1>
 
             <div className="block">
-              <TodoFilter search={search} onSearch={handleSearch} status={status} onStatusChange={handleStatusChange} />
+              <TodoFilter
+                search={search}
+                onSearch={handleSearch}
+                status={status}
+                onStatusChange={handleStatusChange}
+              />
             </div>
 
             <div className="block">
               {loading ? (
                 <Loader />
               ) : (
-                <TodoList selectedTodo={selectedTodo} todos={visibleTodos} onSelect={setSelectedTodo} />
+                <TodoList
+                  selectedTodo={selectedTodo}
+                  todos={visibleTodos}
+                  onSelect={setSelectedTodo}
+                />
               )}
             </div>
           </div>
