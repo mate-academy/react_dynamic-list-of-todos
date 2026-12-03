@@ -1,5 +1,6 @@
 import React from 'react';
 import { Todo } from '../../types/Todo';
+import classNames from 'classnames';
 
 type Props = {
   todos: Todo[];
@@ -12,6 +13,11 @@ export const TodoList: React.FC<Props> = ({
   setSelectedTodo,
   selectedTodo,
 }) => {
+
+  const handleSelectTodo = (todo: Todo) => {
+    setSelectedTodo(todo);
+  };
+
   return (
     <table className="table is-narrow is-fullwidth">
       <thead>
@@ -50,17 +56,15 @@ export const TodoList: React.FC<Props> = ({
                   data-cy="selectButton"
                   className="button"
                   type="button"
-                  onClick={() => {
-                    setSelectedTodo(todo);
-                  }}
+                  onClick={() => handleSelectTodo(todo)}
                 >
                   <span className="icon">
                     <i
-                      className={
+                      className={classNames(
                         selectedTodo?.id === todo.id
                           ? 'fas fa-eye-slash'
-                          : 'far fa-eye'
-                      }
+                          : 'far fa-eye',
+                      )}
                     />
                   </span>
                 </button>
@@ -68,7 +72,7 @@ export const TodoList: React.FC<Props> = ({
             </tr>
           );
         })}
-      </tbody>
-    </table>
+      </tbody >
+    </table >
   );
 };
