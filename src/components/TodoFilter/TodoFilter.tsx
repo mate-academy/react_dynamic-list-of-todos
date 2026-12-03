@@ -8,6 +8,19 @@ type Props = {
 };
 
 export const TodoFilter = ({ filter, setFilter, setQuery, query }: Props) => {
+
+  const handleFilterChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    setFilter(event.target.value as Props['filter']);
+  };
+
+  const handleQueryChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setQuery(event.target.value);
+  }
+
+  const handleClearQuery = () => {
+    setQuery('');
+  }
+
   return (
     <form className="field has-addons">
       <p className="control">
@@ -15,9 +28,7 @@ export const TodoFilter = ({ filter, setFilter, setQuery, query }: Props) => {
           <select
             data-cy="statusSelect"
             value={filter}
-            onChange={filterType => {
-              setFilter(filterType.target.value as Props['filter']);
-            }}
+            onChange={handleFilterChange}
           >
             <option value="all">All</option>
             <option value="active">Active</option>
@@ -33,9 +44,7 @@ export const TodoFilter = ({ filter, setFilter, setQuery, query }: Props) => {
           className="input"
           placeholder="Search..."
           value={query}
-          onChange={e => {
-            setQuery(e.target.value);
-          }}
+          onChange={handleQueryChange}
         />
 
         <span className="icon is-left">
@@ -49,9 +58,7 @@ export const TodoFilter = ({ filter, setFilter, setQuery, query }: Props) => {
               data-cy="clearSearchButton"
               type="button"
               className="delete"
-              onClick={() => {
-                setQuery('');
-              }}
+              onClick={handleClearQuery}
             />
           )}
         </span>
