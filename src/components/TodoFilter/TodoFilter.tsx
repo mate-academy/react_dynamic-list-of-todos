@@ -8,18 +8,17 @@ type Props = {
 };
 
 export const TodoFilter = ({ filter, setFilter, setQuery, query }: Props) => {
-
   const handleFilterChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     setFilter(event.target.value as Props['filter']);
   };
 
   const handleQueryChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setQuery(event.target.value);
-  }
+  };
 
   const handleClearQuery = () => {
     setQuery('');
-  }
+  };
 
   return (
     <form className="field has-addons">
