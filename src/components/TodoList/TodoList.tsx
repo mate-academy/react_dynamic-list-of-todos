@@ -69,7 +69,10 @@ export const TodoList: React.FC<Props> = ({
               >
                 <span className="icon">
                   <i
-                    className={isSelected ? 'far fa-eye-slash' : 'far fa-eye'}
+                    className={classNames({
+                      'far fa-eye-slash': isSelected,
+                      'far fa-eye': !isSelected,
+                    })}
                   />
                 </span>
               </button>
