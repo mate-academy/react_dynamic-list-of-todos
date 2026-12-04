@@ -9,10 +9,7 @@ type Props = {
   onClose: () => void;
 };
 
-export const TodoModal: React.FC<Props> = ({
-  todo,
-  onClose,
-}) => {
+export const TodoModal: React.FC<Props> = ({ todo, onClose }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -49,10 +46,7 @@ export const TodoModal: React.FC<Props> = ({
 
   return (
     <div className="modal is-active" data-cy="modal">
-      <div
-        className="modal-background"
-        onClick={onClose}
-      />
+      <div className="modal-background" onClick={onClose} />
 
       {loading || !user ? (
         <Loader />
@@ -83,9 +77,7 @@ export const TodoModal: React.FC<Props> = ({
             <p className="block" data-cy="modal-user">
               <strong
                 className={
-                  todo.completed
-                    ? 'has-text-success'
-                    : 'has-text-danger'
+                  todo.completed ? 'has-text-success' : 'has-text-danger'
                 }
               >
                 {todo.completed ? 'Done' : 'Planned'}
@@ -93,9 +85,7 @@ export const TodoModal: React.FC<Props> = ({
 
               {' by '}
 
-              <a href={`mailto:${user.email}`}>
-                {user.name}
-              </a>
+              <a href={`mailto:${user.email}`}>{user.name}</a>
             </p>
           </div>
         </div>

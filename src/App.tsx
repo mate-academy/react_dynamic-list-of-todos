@@ -28,9 +28,9 @@ export const App: React.FC = () => {
 
   const visibleTodos = todos.filter(todo => {
     const matchesStatus =
-      status === 'all'
-      || (status === 'completed' && todo.completed)
-      || (status === 'active' && !todo.completed);
+      status === 'all' ||
+      (status === 'completed' && todo.completed) ||
+      (status === 'active' && !todo.completed);
 
     const matchesQuery = todo.title
       .toLowerCase()
@@ -70,10 +70,7 @@ export const App: React.FC = () => {
         </div>
       </div>
 
-      <TodoModal
-        todo={selectedTodo}
-        onClose={() => setSelectedTodo(null)}
-      />
+      <TodoModal todo={selectedTodo} onClose={() => setSelectedTodo(null)} />
     </>
   );
 };

@@ -36,9 +36,7 @@ export const TodoList: React.FC<Props> = ({
             data-cy="todo"
             className={todo.completed ? 'has-background-info-light' : ''}
           >
-            <td className="is-vcentered">
-              {todo.id}
-            </td>
+            <td className="is-vcentered">{todo.id}</td>
 
             <td className="is-vcentered">
               {todo.completed && (
@@ -51,9 +49,7 @@ export const TodoList: React.FC<Props> = ({
             <td className="is-vcentered is-expanded">
               <p
                 className={
-                  todo.completed
-                    ? 'has-text-success'
-                    : 'has-text-danger'
+                  todo.completed ? 'has-text-success' : 'has-text-danger'
                 }
               >
                 {todo.title}
@@ -69,11 +65,7 @@ export const TodoList: React.FC<Props> = ({
               >
                 <span className="icon">
                   <i
-                    className={
-                      isSelected
-                        ? 'far fa-eye-slash'
-                        : 'far fa-eye'
-                    }
+                    className={isSelected ? 'far fa-eye-slash' : 'far fa-eye'}
                   />
                 </span>
               </button>
