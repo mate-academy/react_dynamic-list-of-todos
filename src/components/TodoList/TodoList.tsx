@@ -65,11 +65,10 @@ export const TodoList: React.FC<Props> = ({
               >
                 <span className="icon">
                   <i
-                    className={
-                      todo.id === selectedTodoId
-                        ? 'far fa-eye-slash'
-                        : 'far fa-eye'
-                    }
+                    className={classNames('far', {
+                      'fa-eye-slash': todo.id === selectedTodoId,
+                      'fa-eye': todo.id !== selectedTodoId,
+                    })}
                   />
                 </span>
               </button>

@@ -44,6 +44,10 @@ export const App: React.FC = () => {
       });
   }, []);
 
+  const handleClose = () => {
+    setSelectedTodo(null);
+  };
+
   return (
     <>
       <div className="section">
@@ -74,9 +78,7 @@ export const App: React.FC = () => {
           </div>
         </div>
       </div>
-      {selectedTodo && (
-        <TodoModal todo={selectedTodo} onClose={() => setSelectedTodo(null)} />
-      )}
+      {selectedTodo && <TodoModal todo={selectedTodo} onClose={handleClose} />}
     </>
   );
 };
