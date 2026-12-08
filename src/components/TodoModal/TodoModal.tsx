@@ -10,21 +10,15 @@ type Props = {
 };
 
 export const TodoModal: React.FC<Props> = ({ selectedTodo, onClose }) => {
-  const [isLoading, setIsLoading] = useState(false);
   const [user, setUser] = useState<User | null>(null);
-
   const { id, title, userId, completed } = selectedTodo;
+  const isUserLoaded = user && userId === user.id;
 
   useEffect(() => {
-    setIsLoading(true);
-
     getUser(userId)
       .then(setUser)
       .catch(err => {
         return err;
-      })
-      .finally(() => {
-        setIsLoading(false);
       });
   }, [userId]);
 
@@ -32,7 +26,7 @@ export const TodoModal: React.FC<Props> = ({ selectedTodo, onClose }) => {
     <div className="modal is-active" data-cy="modal">
       <div className="modal-background" />
 
-      {isLoading ? (
+      {!isUserLoaded ? (
         <Loader />
       ) : (
         <div className="modal-card">
