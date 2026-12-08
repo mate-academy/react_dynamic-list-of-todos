@@ -32,7 +32,7 @@ export const TodoModal: React.FC<Props> = ({ selectedTodo, onClose }) => {
     <div className="modal is-active" data-cy="modal">
       <div className="modal-background" />
 
-      {isLoading && !user ? (
+      {isLoading ? (
         <Loader />
       ) : (
         <div className="modal-card">
