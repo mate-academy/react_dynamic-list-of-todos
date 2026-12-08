@@ -1,18 +1,18 @@
 type FilterProps = {
   onSearch: (event: React.ChangeEvent<HTMLInputElement>) => void;
   onStatusChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
-  handleClear: () => void;
-  searchValue?: string;
+  onClear: () => void;
+  searchValue: string;
 };
 
 export const TodoFilter = ({
   onSearch,
   onStatusChange,
-  handleClear,
+  onClear,
   searchValue,
 }: FilterProps) => {
   return (
-    <form className="field has-addons">
+    <div className="field has-addons">
       <p className="control">
         <span className="select">
           <select data-cy="statusSelect" onChange={onStatusChange}>
@@ -43,11 +43,11 @@ export const TodoFilter = ({
               data-cy="clearSearchButton"
               type="button"
               className="delete"
-              onClick={handleClear}
+              onClick={onClear}
             />
           </span>
         )}
       </p>
-    </form>
+    </div>
   );
 };

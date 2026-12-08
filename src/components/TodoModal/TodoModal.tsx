@@ -6,10 +6,10 @@ import { Loader } from '../Loader';
 
 type Props = {
   selectedTodo: Todo;
-  handleClose: () => void;
+  onClose: () => void;
 };
 
-export const TodoModal: React.FC<Props> = ({ selectedTodo, handleClose }) => {
+export const TodoModal: React.FC<Props> = ({ selectedTodo, onClose }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [user, setUser] = useState<User | null>(null);
 
@@ -49,7 +49,7 @@ export const TodoModal: React.FC<Props> = ({ selectedTodo, handleClose }) => {
               type="button"
               className="delete"
               data-cy="modal-close"
-              onClick={handleClose}
+              onClick={onClose}
             />
           </header>
 

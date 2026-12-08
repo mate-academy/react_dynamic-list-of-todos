@@ -78,7 +78,7 @@ export const App: React.FC = () => {
                 onSearch={handleSearch}
                 onStatusChange={handleStatusChange}
                 searchValue={searchValue}
-                handleClear={handleClearSearch}
+                onClear={handleClearSearch}
               />
             </div>
 
@@ -95,7 +95,7 @@ export const App: React.FC = () => {
       </div>
 
       {selectedTodo && (
-        <TodoModal selectedTodo={selectedTodo} handleClose={handleCloseTodo} />
+        <TodoModal selectedTodo={selectedTodo} onClose={handleCloseTodo} />
       )}
     </>
   );
