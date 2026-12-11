@@ -24,15 +24,15 @@ export const App: React.FC = () => {
   const [showTodoModal, setShowTodoModal] = useState(false);
   const [user, setUser] = useState<User | null>(null);
 
-  const onDelete = (): void => {
+  const handleQueryClear = (): void => {
     setQuery('');
   };
 
-  const onInput: Query = event => {
+  const handleQueryChange: Query = event => {
     setQuery(event.target.value);
   };
 
-  const onStatus: Status = event => {
+  const handleStatusChange: Status = event => {
     setStatus(event.target.value);
   };
 
@@ -83,10 +83,10 @@ export const App: React.FC = () => {
 
             <div className="block">
               <TodoFilter
-                onStatusChange={onStatus}
-                onQueryChange={onInput}
+                onStatusChange={handleStatusChange}
+                onQueryChange={handleQueryChange}
                 query={query}
-                onQueryClear={onDelete}
+                onQueryClear={handleQueryClear}
               />
             </div>
 

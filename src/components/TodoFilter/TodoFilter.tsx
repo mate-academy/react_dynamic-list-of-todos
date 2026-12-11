@@ -9,7 +9,12 @@ type Props = {
 };
 
 export const TodoFilter: React.FC<Props> = React.memo(
-  ({ onStatusChange: selectStatus, onQueryChange: inputQuery, query, onQueryClear: deleteQuery }) => {
+  ({
+    onStatusChange: selectStatus,
+    onQueryChange: inputQuery,
+    query,
+    onQueryClear: deleteQuery,
+  }) => {
     return (
       <form className="field has-addons">
         <p className="control">
