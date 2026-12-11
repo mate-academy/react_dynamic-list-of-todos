@@ -2,14 +2,14 @@ import React from 'react';
 import { Query, Status } from '../../App';
 
 type Props = {
-  selectStatus: Status;
-  inputQuery: Query;
+  onStatusChange: Status;
+  onQueryChange: Query;
   query: string;
-  deleteQuery: () => void;
+  onQueryClear: () => void;
 };
 
 export const TodoFilter: React.FC<Props> = React.memo(
-  ({ selectStatus, inputQuery, query, deleteQuery }) => {
+  ({ onStatusChange: selectStatus, onQueryChange: inputQuery, query, onQueryClear: deleteQuery }) => {
     return (
       <form className="field has-addons">
         <p className="control">
