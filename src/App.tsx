@@ -26,7 +26,7 @@ export const App: React.FC = () => {
       .finally(() => setLoader(false));
   }, []);
 
-  const selectTodo = useCallback((todo: Todo | '') => {
+  const handleTodoSelect = useCallback((todo: Todo | '') => {
     setSelectedTodo(todo);
     //eslint-disable-next-line
     console.log(todo);
@@ -67,7 +67,7 @@ export const App: React.FC = () => {
               {!loader && (
                 <TodoList
                   todos={filteredTodos}
-                  selectTodo={selectTodo}
+                  onTodoSelect={handleTodoSelect}
                   selectedTodoId={selectedTodo ? selectedTodo.id : null}
                 />
               )}
@@ -77,7 +77,7 @@ export const App: React.FC = () => {
       </div>
 
       {selectedTodo && (
-        <TodoModal todo={selectedTodo} selectTodo={selectTodo} />
+        <TodoModal todo={selectedTodo} onTodoSelect={handleTodoSelect} />
       )}
     </>
   );

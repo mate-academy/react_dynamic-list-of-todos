@@ -4,13 +4,13 @@ import classNames from 'classnames';
 
 type Props = {
   todos: Todo[];
-  selectTodo: (todo: Todo) => void;
+  onTodoSelect: (todo: Todo) => void;
   selectedTodoId: number | null;
 };
 
 export const TodoList = memo(function TodoList({
   todos,
-  selectTodo,
+  onTodoSelect,
   selectedTodoId,
 }: Props) {
   return (
@@ -51,7 +51,7 @@ export const TodoList = memo(function TodoList({
             </td>
             <td className="has-text-right is-vcentered">
               <button
-                onClick={() => selectTodo(todo)}
+                onClick={() => onTodoSelect(todo)}
                 data-cy="selectButton"
                 className="button"
                 type="button"

@@ -7,10 +7,10 @@ import classNames from 'classnames';
 
 type Props = {
   todo: Todo;
-  selectTodo: (todo: '') => void;
+  onTodoSelect: (todo: '') => void;
 };
 
-export const TodoModal: React.FC<Props> = ({ todo, selectTodo }) => {
+export const TodoModal: React.FC<Props> = ({ todo, onTodoSelect }) => {
   const [userLoader, setUserLoader] = useState<boolean>(true);
   const [selectedUser, setSelectedUser] = useState<User>();
 
@@ -26,27 +26,26 @@ export const TodoModal: React.FC<Props> = ({ todo, selectTodo }) => {
     <div className="modal is-active" data-cy="modal">
       <div className="modal-background" />
 
-      {userLoader ? (
-        <Loader />
-      ) : (
-        <div className="modal-card">
-          <header className="modal-card-head">
-            <div
-              className="modal-card-title has-text-weight-medium"
-              data-cy="modal-header"
-            >
-              {`Todo #${todo.id}`}
-            </div>
+      {userLoader && <Loader />}
+      <div className="modal-card">
+        <header className="modal-card-head">
+          <div
+            className="modal-card-title has-text-weight-medium"
+            data-cy="modal-header"
+          >
+            {`Todo #${todo.id}`}
+          </div>
 
-            {/* eslint-disable-next-line jsx-a11y/control-has-associated-label */}
-            <button
-              onClick={() => selectTodo('')}
-              type="button"
-              className="delete"
-              data-cy="modal-close"
-            />
-          </header>
+          {/* eslint-disable-next-line jsx-a11y/control-has-associated-label */}
+          <button
+            onClick={() => onTodoSelect('')}
+            type="button"
+            className="delete"
+            data-cy="modal-close"
+          />
+        </header>
 
+        {!userLoader && (
           <div className="modal-card-body">
             <p className="block" data-cy="modal-title">
               {todo.title}
@@ -68,8 +67,8 @@ export const TodoModal: React.FC<Props> = ({ todo, selectTodo }) => {
               <a href={`mailto:${selectedUser?.email}`}>{selectedUser?.name}</a>
             </p>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 };
