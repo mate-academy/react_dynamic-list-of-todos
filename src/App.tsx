@@ -57,8 +57,8 @@ export const App: React.FC = () => {
 
             <div className="block">
               <TodoFilter
-                setFilterBy={setFilterBy}
-                setFilterText={setFilterText}
+                onFilterByChange={setFilterBy}
+                onFilterTextChange={setFilterText}
               />
             </div>
 

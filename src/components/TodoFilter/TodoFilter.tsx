@@ -1,32 +1,49 @@
-import { useState } from 'react';
+import { ChangeEvent, useState } from 'react';
 import { FilterBy } from '../../types/FilterBy';
 
 type Props = {
-  setFilterBy: (filter: FilterBy) => void;
-  setFilterText: (filter: string) => void;
+  onFilterByChange: (filter: FilterBy) => void;
+  onFilterTextChange: (filter: string) => void;
 };
 
 const isFilterBy = (value: string): value is FilterBy =>
   value === 'all' || value === 'active' || value === 'completed';
 
-export const TodoFilter: React.FC<Props> = ({ setFilterBy, setFilterText }) => {
+export const TodoFilter: React.FC<Props> = ({
+  onFilterByChange,
+  onFilterTextChange,
+}) => {
   const [query, setQuery] = useState('');
-  const [selection, setSelection] = useState<FilterBy>('all');
+  const [selectedFilter, setSelectedFilter] = useState<FilterBy>('all');
+
+  const handleFilterChange = (event: ChangeEvent<HTMLSelectElement>) => {
+    const value = event.currentTarget.value;
+
+    if (isFilterBy(value)) {
+      setSelectedFilter(value);
+      onFilterByChange(value);
+    }
+  };
+
+  const handleQueryChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const value = event.currentTarget.value;
+
+    setQuery(value);
+    onFilterTextChange(value);
+  };
+
+  const handleQueryClear = () => {
+    setQuery('');
+    onFilterTextChange('');
+  };
 
   return (
     <form className="field has-addons">
       <p className="control">
         <span className="select">
           <select
-            value={selection}
-            onChange={event => {
-              const value = event.currentTarget.value;
-
-              if (isFilterBy(value)) {
-                setSelection(value);
-                setFilterBy(value);
-              }
-            }}
+            value={selectedFilter}
+            onChange={handleFilterChange}
             data-cy="statusSelect"
           >
             <option value="all">All</option>
@@ -38,10 +55,7 @@ export const TodoFilter: React.FC<Props> = ({ setFilterBy, setFilterText }) => {
 
       <p className="control is-expanded has-icons-left has-icons-right">
         <input
-          onChange={event => {
-            setQuery(event.target.value);
-            setFilterText(event.target.value);
-          }}
+          onChange={handleQueryChange}
           data-cy="searchInput"
           type="text"
           className="input"
@@ -56,10 +70,7 @@ export const TodoFilter: React.FC<Props> = ({ setFilterBy, setFilterText }) => {
           {/* eslint-disable-next-line jsx-a11y/control-has-associated-label */}
           {query && (
             <button
-              onClick={() => {
-                setQuery('');
-                setFilterText('');
-              }}
+              onClick={handleQueryClear}
               data-cy="clearSearchButton"
               type="button"
               className="delete"
