@@ -1,13 +1,18 @@
 import React from 'react';
-import {Todo} from '../../types/Todo'
+import classNames from 'classnames';
+import { Todo } from '../../types/Todo';
 
 type Props = {
-  todos: Todo[]
-  selectedTodo: Todo | null
-  onSelectTodo: (todo:Todo) => void;
-}
+  todos: Todo[];
+  selectedTodo: Todo | null;
+  onSelectTodo: (todo: Todo) => void;
+};
 
-export const TodoList: React.FC<Props> = ({todos, selectedTodo, onSelectTodo}) => (
+export const TodoList: React.FC<Props> = ({
+  todos,
+  selectedTodo,
+  onSelectTodo,
+}) => (
   <table className="table is-narrow is-fullwidth">
     <thead>
       <tr>
@@ -25,26 +30,51 @@ export const TodoList: React.FC<Props> = ({todos, selectedTodo, onSelectTodo}) =
     <tbody>
       {todos.map(todo => {
         const isSelected = selectedTodo?.id === todo.id;
+
         return (
-       <tr key={todo.id} data-cy="todo" className={isSelected ? 'has-background-info-light' : ''}>
-        <td className="is-vcentered">{todo.id}</td>
-        <td className="is-vcentered" >{todo.completed && (<span className='icon' data-cy="iconCompleted">
-          <i className="fas fa-check" />
-          </span>)}
-          </td>
-        <td className="is-vcentered is-expanded">
-          <p className = {todo.completed ? 'has-text-success' : 'has-text-danger'}>{todo.title}</p>
-        </td>
-        <td className="has-text-right is-vcentered">
-          <button data-cy="selectButton" className="button" type="button"
-           onClick={() => onSelectTodo(todo)}>
-            <span className="icon">
-              <i className={`far ${isSelected ? 'fa-eye-slash' : 'fa-eye'}`} />
-            </span>
-          </button>
-        </td>
-      </tr>
-)})}
+          <tr
+            key={todo.id}
+            data-cy="todo"
+            className={classNames({ 'has-background-info-light': isSelected })}
+          >
+            <td className="is-vcentered">{todo.id}</td>
+            <td className="is-vcentered">
+              {todo.completed && (
+                <span className="icon" data-cy="iconCompleted">
+                  <i className="fas fa-check" />
+                </span>
+              )}
+            </td>
+            <td className="is-vcentered is-expanded">
+              <p
+                className={classNames({
+                  'has-text-success': todo.completed,
+                  'has-text-danger': !todo.completed,
+                })}
+              >
+                {todo.title}
+              </p>
+            </td>
+            <td className="has-text-right is-vcentered">
+              <button
+                data-cy="selectButton"
+                className="button"
+                type="button"
+                onClick={() => onSelectTodo(todo)}
+              >
+                <span className="icon">
+                  <i
+                    className={classNames('far', {
+                      'fa-eye-slash': isSelected,
+                      'fa-eye': !isSelected,
+                    })}
+                  />
+                </span>
+              </button>
+            </td>
+          </tr>
+        );
+      })}
     </tbody>
   </table>
 );

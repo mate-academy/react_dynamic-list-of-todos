@@ -1,24 +1,26 @@
-import React,{useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
+import classNames from 'classnames';
 import { Loader } from '../Loader';
-import { User } from "../../types/User";
-import { Todo } from "../../types/Todo";
-import {getUser} from "../../api"
+import { User } from '../../types/User';
+import { Todo } from '../../types/Todo';
+import { getUser } from '../../api';
 
 type Props = {
-  todo: Todo
-  onClose:() => void
-}
+  todo: Todo;
+  onClose: () => void;
+};
 
-export const TodoModal: React.FC<Props> = ({todo, onClose}) => {
- const [user, setUser] = useState<User | null>(null)
- const [isLoading, setIsLoading] = useState(false)
+export const TodoModal: React.FC<Props> = ({ todo, onClose }) => {
+  const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
+  useEffect(() => {
+    setIsLoading(true);
 
- useEffect(() => {
-  setIsLoading(true);
-
-  getUser(todo.userId).then(setUser).finally(() => setIsLoading(false));
- },[todo.userId])
+    getUser(todo.userId)
+      .then(setUser)
+      .finally(() => setIsLoading(false));
+  }, [todo.userId]);
 
   return (
     <div className="modal is-active" data-cy="modal">
@@ -37,8 +39,12 @@ export const TodoModal: React.FC<Props> = ({todo, onClose}) => {
             </div>
 
             {/* eslint-disable-next-line jsx-a11y/control-has-associated-label */}
-            <button type="button" className="delete" data-cy="modal-close"
-            onClick={onClose}/>
+            <button
+              type="button"
+              className="delete"
+              data-cy="modal-close"
+              onClick={onClose}
+            />
           </header>
 
           <div className="modal-card-body">
@@ -47,13 +53,18 @@ export const TodoModal: React.FC<Props> = ({todo, onClose}) => {
             </p>
 
             <p className="block" data-cy="modal-user">
-              {/* <strong className="has-text-success">Done</strong> */}
-             {todo.completed ? <strong className="has-text-success">Done</strong> :
-             <strong className="has-text-danger">Planned</strong>}
+              <strong
+                className={classNames({
+                  'has-text-success': todo.completed,
+                  'has-text-danger': !todo.completed,
+                })}
+              >
+                {todo.completed ? 'Done' : 'Planned'}
+              </strong>
 
               {' by '}
 
-              {user &&(<a href={`mailto:${user.email}`}>{user.name}</a>)}
+              {user && <a href={`mailto:${user.email}`}>{user.name}</a>}
             </p>
           </div>
         </div>
