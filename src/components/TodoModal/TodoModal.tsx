@@ -14,6 +14,8 @@ export const TodoModal: React.FC<Props> = ({ selected, onClose }) => {
   const [modalIsLoading, setModalIsLoading] = useState(true);
 
   useEffect(() => {
+    setModalIsLoading(true);
+
     getUser(selected.userId)
       .then(setUser)
       .finally(() => setModalIsLoading(false));
