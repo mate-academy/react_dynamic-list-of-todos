@@ -1,8 +1,26 @@
-export const TodoFilter = () => (
+import { Status } from '../../types/Status';
+
+type Props = {
+  currentStatus: Status;
+  currentQuery: string;
+  onSelect: (value: Status) => void;
+  onChange: (value: string) => void;
+};
+
+export const TodoFilter: React.FC<Props> = ({
+  currentStatus,
+  currentQuery,
+  onSelect,
+  onChange,
+}) => (
   <form className="field has-addons">
     <p className="control">
       <span className="select">
-        <select data-cy="statusSelect">
+        <select
+          data-cy="statusSelect"
+          value={currentStatus}
+          onChange={event => onSelect(event.target.value as Status)}
+        >
           <option value="all">All</option>
           <option value="active">Active</option>
           <option value="completed">Completed</option>
@@ -14,17 +32,26 @@ export const TodoFilter = () => (
       <input
         data-cy="searchInput"
         type="text"
+        value={currentQuery}
         className="input"
         placeholder="Search..."
+        onChange={event => onChange(event.target.value)}
       />
       <span className="icon is-left">
         <i className="fas fa-magnifying-glass" />
       </span>
 
-      <span className="icon is-right" style={{ pointerEvents: 'all' }}>
-        {/* eslint-disable-next-line jsx-a11y/control-has-associated-label */}
-        <button data-cy="clearSearchButton" type="button" className="delete" />
-      </span>
+      {currentQuery && (
+        <span className="icon is-right" style={{ pointerEvents: 'all' }}>
+          {/* eslint-disable-next-line jsx-a11y/control-has-associated-label */}
+          <button
+            data-cy="clearSearchButton"
+            type="button"
+            className="delete"
+            onClick={() => onChange('')}
+          />
+        </span>
+      )}
     </p>
   </form>
 );
