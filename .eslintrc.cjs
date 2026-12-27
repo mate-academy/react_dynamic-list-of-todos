@@ -38,6 +38,14 @@ module.exports = {
   ],
   rules: {
     // JS
+    'import/extensions': [
+  'error',
+  'ignorePackages',
+  {
+    ts: 'never',
+    tsx: 'never',
+  },
+],
     'semi': 'off',
     '@typescript-eslint/semi': ['error', 'always'],
     'prefer-const': 2,
