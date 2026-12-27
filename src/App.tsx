@@ -38,9 +38,7 @@ export const App: React.FC = () => {
       .then(data => {
         setTodos(data);
       })
-      .catch(error => {
-        console.log(error);
-      })
+      .catch(() => {})
       .finally(() => {
         setIsLoading(false);
       });

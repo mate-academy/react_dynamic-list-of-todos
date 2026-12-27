@@ -24,9 +24,7 @@ export const TodoModal: React.FC<Props> = ({ todo, onClose }) => {
       .then(response => {
         setUser(response);
       })
-      .catch(error => {
-        console.error(error);
-      })
+      .catch(() => {})
       .finally(() => {
         setIsUserLoading(false);
       });
@@ -54,10 +52,10 @@ export const TodoModal: React.FC<Props> = ({ todo, onClose }) => {
 
             {/* eslint-disable-next-line jsx-a11y/control-has-associated-label */}
             <button
-            type="button"
-            className="delete"
-            data-cy="modal-close"
-            onClick={onClose}
+              type="button"
+              className="delete"
+              data-cy="modal-close"
+              onClick={onClose}
             />
           </header>
 
