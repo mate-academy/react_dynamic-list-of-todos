@@ -51,7 +51,7 @@ export const App: React.FC = () => {
       .finally(() => setUserLoading(false));
   }
 
-  function closeSelectTodo() {
+  function handleCloseTodo() {
     setSelctedTodo(null);
   }
 
@@ -90,7 +90,7 @@ export const App: React.FC = () => {
           todo={selectedTodo}
           user={selectedUser}
           loading={userLoading}
-          onCloseTodo={closeSelectTodo}
+          onCloseTodo={handleCloseTodo}
         />
       )}
     </>
