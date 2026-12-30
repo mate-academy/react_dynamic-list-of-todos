@@ -1,8 +1,36 @@
-export const TodoFilter = () => (
-  <form className="field has-addons">
+export type TodoStatus = 'all' | 'active' | 'completed';
+
+type Props = {
+  status: TodoStatus;
+  onStatusChange: (status: TodoStatus) => void;
+  query: string;
+  onQueryChange: (query: string) => void;
+};
+
+export const TodoFilter = ({
+  status,
+  onStatusChange,
+  query,
+  onQueryChange,
+}: Props) => (
+  <form className="field has-addons" onSubmit={event => event.preventDefault()}>
     <p className="control">
       <span className="select">
-        <select data-cy="statusSelect">
+        <select
+          data-cy="statusSelect"
+          value={status}
+          onChange={event => {
+            const value = event.currentTarget.value;
+
+            if (
+              value === 'all' ||
+              value === 'active' ||
+              value === 'completed'
+            ) {
+              onStatusChange(value);
+            }
+          }}
+        >
           <option value="all">All</option>
           <option value="active">Active</option>
           <option value="completed">Completed</option>
@@ -16,15 +44,24 @@ export const TodoFilter = () => (
         type="text"
         className="input"
         placeholder="Search..."
+        value={query}
+        onChange={event => onQueryChange(event.currentTarget.value)}
       />
       <span className="icon is-left">
         <i className="fas fa-magnifying-glass" />
       </span>
 
-      <span className="icon is-right" style={{ pointerEvents: 'all' }}>
-        {/* eslint-disable-next-line jsx-a11y/control-has-associated-label */}
-        <button data-cy="clearSearchButton" type="button" className="delete" />
-      </span>
+      {query && (
+        <span className="icon is-right" style={{ pointerEvents: 'all' }}>
+          {/* eslint-disable-next-line jsx-a11y/control-has-associated-label */}
+          <button
+            data-cy="clearSearchButton"
+            type="button"
+            className="delete"
+            onClick={() => onQueryChange('')}
+          />
+        </span>
+      )}
     </p>
   </form>
 );
