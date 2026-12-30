@@ -1,4 +1,5 @@
 import React from 'react';
+import classNames from 'classnames';
 import { Loader } from '../Loader';
 import { Todo } from '../../types/Todo';
 import { User } from '../../types/User';
@@ -47,8 +48,12 @@ export const TodoModal: React.FC<Props> = ({
             </p>
 
             <p className="block" data-cy="modal-user">
-              {/* <strong className="has-text-success">Done</strong> */}
-              <strong className="has-text-danger">
+              <strong
+                className={classNames({
+                  'has-text-danger': !todo?.completed,
+                  'has-text-success': todo?.completed,
+                })}
+              >
                 {todo?.completed ? 'Done' : 'Planned'}
               </strong>
 
